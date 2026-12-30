@@ -1,0 +1,4 @@
+Imagem do casaco e penas: geradas com FLUX.2 klein 4B (Apache 2.0).
+Relevo: Depth Anything V2 Small (Apache 2.0). Aumento: Real-ESRGAN (BSD-3).
+Letras: Anybody e Instrument Sans (SIL Open Font License 1.1).
+Rolar suave: Lenis 1.3.32 (MIT, darkroom.engineering).

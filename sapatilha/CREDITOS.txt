@@ -1,0 +1,3 @@
+Fotografia da sapatilha na areia: gerada com FLUX.2 klein 4B (Black Forest Labs, Apache 2.0). Desenho e marca Rasto originais.
+Recorte: BiRefNet lite (MIT). Profundidade: Depth Anything V2 Small (Apache 2.0).
+Letras: Anybody e Hanken Grotesk (SIL Open Font License 1.1).

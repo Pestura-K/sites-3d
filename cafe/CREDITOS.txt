@@ -1,0 +1,5 @@
+Fotografias: FLUX.2 klein 4B (Black Forest Labs, licença Apache 2.0). Aumento de resolução: Real-ESRGAN (BSD-3).
+Grão, copo, filtro, espiral, latte, mar de café, parede e mesa: criados em 3D para este site, desenhados no Blender.
+Imagens do meio, para o movimento ficar fluido: RIFE 4.9 (MIT). Recorte: BiRefNet (MIT).
+Rolar suave: Lenis 1.3.32 (MIT). Letras: Gloock e Instrument Sans (SIL Open Font License).
+A marca Vagar, os nomes, as notas de sabor e os sacos são exemplos.

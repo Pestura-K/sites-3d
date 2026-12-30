@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remoinho, massa fresca</title>
+<meta name="claude:search" content="Site de um restaurante de massa fresca: um garfo com tagliatelle que roda ao rolar, três molhos que escorrem pela massa, massa a secar, carta, prato a pousar na mesa e reserva. Pasta restaurant website, scroll story, landing page.">
+<link rel="preload" href="s.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="i/mt00.webp" as="image" media="(max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" href="i/gt00.webp" as="image" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="topo"><a class="marca" href="#historia">Remoinho</a><nav><a href="#carta">Carta</a><a class="botao" href="#mesa">Reservar mesa</a></nav></header>
+<main>
+<div id="historia">
+  <div class="palco" id="palco">
+    <h1 id="mural"><span>Dá-lhe</span> <span>voltas.</span></h1>
+    <p class="guia" id="guia">Tagliatelle fresca, três molhos e um garfo.</p>
+    <section class="prato"><h2><span class="roda"><i>Tomate</i></span></h2><p class="roda"><i>Apurado em lume brando, com manjericão rasgado no fim.</i></p><b class="roda"><i>14,50 €</i></b></section>
+    <section class="prato"><h2><span class="roda"><i>Choco</i></span></h2><p class="roda"><i>Massa preta com tinta de choco, malagueta e salsa.</i></p><b class="roda"><i>17,00 €</i></b></section>
+    <section class="prato"><h2><span class="roda"><i>Pesto</i></span></h2><p class="roda"><i>Manjericão pisado na hora, com lascas de queijo.</i></p><b class="roda"><i>15,00 €</i></b></section>
+    <nav class="molhos" id="molhos" aria-label="Molhos"><button type="button">Tomate</button><button type="button">Choco</button><button type="button">Pesto</button></nav>
+    <div class="varal" id="varal"><img id="vara" alt="Tagliatelle fresca a secar numa vara de madeira" width="3200" height="890"></div>
+    <section class="manha" id="manha"><h2><span class="roda"><i>Cortada</i></span> <span class="roda"><i>esta manhã.</i></span></h2><p class="roda"><i>Farinha, ovo e mais nada. Seca duas horas e vai à panela.</i></p></section>
+    <canvas id="cena" role="img" aria-label="Tagliatelle fresca enrolada num garfo, a rodar"></canvas>
+  </div>
+</div>
+<section class="carta" id="carta">
+  <h2>A carta</h2>
+  <div class="listas">
+    <section class="grupo"><h3>Massas</h3><ul>
+      <li><img src="i/mt09.webp" alt="" width="456" height="552" loading="lazy"><div><strong>Tomate</strong><p>Lume brando, manjericão</p></div><b>14,50 €</b></li>
+      <li><img src="i/mc09.webp" alt="" width="456" height="552" loading="lazy"><div><strong>Choco</strong><p>Tinta de choco, malagueta, salsa</p></div><b>17,00 €</b></li>
+      <li><img src="i/mp09.webp" alt="" width="456" height="552" loading="lazy"><div><strong>Pesto</strong><p>Manjericão pisado na hora, queijo</p></div><b>15,00 €</b></li>
+      <li><div><strong>Ragu</strong><p>Novilho, seis horas ao lume</p></div><b>18,00 €</b></li>
+      <li><div><strong>Manteiga e salva</strong><p>Pimenta preta, queijo curado</p></div><b>13,50 €</b></li>
+    </ul></section><div class="lado">
+    <section class="grupo"><h3>Para começar</h3><ul>
+      <li><div><strong>Pão da casa</strong><p>Azeite e sal grosso</p></div><b>3,50 €</b></li>
+      <li><div><strong>Burrata</strong><p>Tomate assado, orégãos</p></div><b>9,50 €</b></li>
+      <li><div><strong>Croquetes de alheira</strong><p>Três, com mostarda</p></div><b>6,00 €</b></li>
+    </ul></section>
+    <section class="grupo"><h3>Para acabar</h3><ul>
+      <li><div><strong>Tiramisù</strong><p>Feito de véspera</p></div><b>6,50 €</b></li>
+      <li><div><strong>Limão gelado</strong><p>Servido no próprio limão</p></div><b>5,00 €</b></li>
+    </ul></section></div></div>
+</section>
+<section class="mesa" id="mesa">
+  <div class="tampo" id="tampo">
+    <canvas id="filme" width="900" height="900" role="img" aria-label="O garfo pousa a massa no prato e sai"></canvas>
+    <form id="reserva">
+      <h2>Põe-te à mesa</h2>
+      <div class="campo pessoas"><span id="lp">Pessoas</span><div role="group" aria-labelledby="lp"><button type="button" data-soma="-1" aria-label="Menos uma pessoa">−</button><output id="n">2</output><button type="button" data-soma="1" aria-label="Mais uma pessoa">+</button></div></div>
+      <fieldset class="campo"><legend>Dia</legend><div class="opcoes" id="dias"></div></fieldset>
+      <fieldset class="campo"><legend>Hora</legend><div class="opcoes" id="horas"></div></fieldset>
+      <button class="botao" type="submit">Reservar mesa</button>
+      <p id="feito" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="info"><p><b>Morada</b>Rua do Forno, 12<br>Lisboa</p><p><b>Horário</b>Terça a domingo<br>12:30 às 15:00, 19:30 às 23:00</p><p><b>Falar connosco</b>mesa@remoinho.example<br>Fecha à segunda</p></div>
+  <p class="assina">Remoinho</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Café, uma história ao rolar</title>
+<link rel="preload" href="cenas/grao/g-inicio.webp" as="image" fetchpriority="high">
+<link rel="preload" href="t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="motor.js"><link rel="modulepreload" href="cenas/cenas.js">
+<link rel="stylesheet" href="motor.css">
+<style>
+@font-face{font-family:Titulo;src:url(t.woff2) format("woff2");font-display:block}
+@font-face{font-family:Corpo;src:url(c.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--creme:#ece0cd;--claro:#f6eee1;--cafe:#2a1710;--meio:#6b4a37;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{background:#e6d8c3}
+body{font:500 17px/1.55 Corpo,system-ui,sans-serif;color:var(--cafe);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p{text-wrap:balance}
+h1{font:400 clamp(3rem,min(6.7vw,13vh),8.4rem)/.96 Titulo,Georgia,serif;letter-spacing:-.022em}
+h2{font:400 clamp(2.3rem,min(5.2vw,10.5vh),6.8rem)/.98 Titulo,Georgia,serif;letter-spacing:-.02em;margin-bottom:1.5rem}
+p{color:var(--meio);max-width:30ch}
+.motor>.palco{background:#e6d8c3}
+.parede{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:50% 40%;will-change:transform}
+.mesa{position:absolute;left:0;bottom:0;width:100%;height:15.5vh;height:15.5lvh;visibility:hidden}.mesa img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
+.motor>.palco #sombras{opacity:.30}
+body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background:url(img/grao.webp) 0 0/160px;opacity:.55}
+.topo{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) clamp(20px,6vw,104px) 0;pointer-events:none}
+.topo>*{pointer-events:auto}
+.marca{font:400 1.6rem/1 Titulo,Georgia,serif;letter-spacing:-.01em;color:inherit;text-decoration:none;padding:10px 0}
+.cta{font-size:.95rem;line-height:1;color:var(--claro);background:var(--cafe);text-decoration:none;padding:15px 20px;border-radius:999px;transition:background .25s}
+.cta:hover{background:#4a2a1c}
+a:focus-visible{outline:3px solid #a04a30;outline-offset:3px;border-radius:999px}
+.txt{position:sticky;top:0;height:100vh;height:100svh}
+.txt>*{position:absolute;margin:0;visibility:hidden}
+.bl h2+p{margin-top:0}
+.esq{left:clamp(20px,6vw,104px)}.dir{right:clamp(20px,4.5vw,90px)}
+.meio{top:50%;--ty:-50%}
+.baixo{top:60%}
+.q{display:inline}.curto h2{font-size:clamp(2rem,min(4.4vw,9.4vh),6rem)}
+.motor>.palco #graos{position:absolute;inset:0;width:100%;height:100%}
+.tampo{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden}.tampo div{position:absolute;inset:0;overflow:hidden;background:#d9c8b2;-webkit-mask:linear-gradient(#0000,#000 46%);mask:linear-gradient(#0000,#000 46%)}.tampo img{position:absolute;max-width:none;left:0;top:0;transform-origin:0 0}
+.tampo::after,.mesa::after{content:"";position:absolute;left:0;right:0;top:100%;height:3.4vh;background:linear-gradient(#cdb79b,#b59b7c 70%,#a3886a);box-shadow:0 26px 40px -8px #5a341859}
+.funda{position:absolute;left:clamp(20px,6vw,104px);top:0;font-family:Titulo,Georgia,serif;letter-spacing:-.03em;font-size:clamp(4.4rem,min(14vw,27vh),17rem);line-height:.9;white-space:nowrap;visibility:hidden}
+.funda.clara{color:var(--claro)}
+#corte{position:absolute;left:0;right:0;bottom:0;overflow:hidden}
+.mb{left:0;right:0;top:clamp(76px,10.4vh,130px);text-align:center;padding:0 20px}
+.mb h2{font-size:clamp(2.4rem,min(5vw,10vh),6rem);margin:0}
+.loja{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#e6d8c3;display:flex;flex-direction:column;isolation:isolate}
+.loja>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-1}
+.loja h2{text-align:center;margin:clamp(88px,13vh,140px) 20px 0;font-size:clamp(2.4rem,min(5vw,10vh),6rem)}
+.loja ul{list-style:none;padding:0 clamp(20px,6vw,104px);margin:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,56px)}
+.saco{display:flex;flex-direction:column;align-items:center;text-align:center}
+.saco .pe{position:relative;height:min(38vh,25vw);aspect-ratio:var(--ra,.68)}
+.saco .pe img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.saco .pe::before{content:"";position:absolute;left:6%;right:-34%;bottom:-3.5%;height:13%;background:radial-gradient(closest-side,#4a2a14b0,#4a2a1450 55%,transparent);filter:blur(7px);transform-origin:20% 60%;transform:rotate(-3deg)}
+.saco .pe::after{content:"";position:absolute;left:5%;right:5%;bottom:-1.2%;height:3.5%;background:#2a1408;border-radius:50%;filter:blur(4px);opacity:.75;z-index:-1}
+.saco b{position:absolute;left:0;right:0;top:61%;font:400 clamp(1rem,1.75vw,1.9rem)/1 Titulo,Georgia,serif;color:#3a2015;opacity:.9}.saco .r-creme{color:#f6e9d6;left:-7.5%}.saco .r-leite{color:#e2c8a5}
+.pe:not(.ok) b,.pe:not(.ok)::before,.pe:not(.ok)::after{visibility:hidden}
+.saco h3{font:400 clamp(1.5rem,2.1vw,2.1rem)/1 Titulo,Georgia,serif;margin:clamp(20px,3.4vh,34px) 0 6px}
+.saco p{font-size:1rem;line-height:1.35}
+.saco button{font:inherit;font-size:.95rem;min-height:44px;padding:0 24px;margin:14px 0 clamp(26px,5vh,54px);border:1.5px solid var(--cafe);border-radius:999px;background:none;color:var(--cafe);cursor:pointer;transition:background .25s,color .25s}
+.saco button:hover,.saco button[aria-pressed=true]{background:var(--cafe);color:var(--claro)}
+.anima .pe :is(img,b){opacity:0;transform:translateY(-34px);transition:opacity .5s,transform .9s cubic-bezier(.2,.9,.25,1)}.anima .pe::before,.anima .pe::after{opacity:0;transition:opacity .7s .25s}
+.anima.la .pe :is(img,b){opacity:1;transform:none}.anima.la .pe::before{opacity:1}.anima.la .pe::after{opacity:.75}
+.saco:nth-child(2) *{transition-delay:.09s}.saco:nth-child(3) *{transition-delay:.18s}.saco:nth-child(4) *{transition-delay:.27s}.saco button{transition-delay:0s!important}
+button:focus-visible{outline:3px solid #a04a30;outline-offset:3px}
+@media (max-height:640px) and (min-aspect-ratio:1/1){.saco p{display:none}.saco h3{margin:14px 0 0}.saco button{margin:8px 0 14px}.loja h2{margin-top:74px;font-size:1.9rem}.mb{top:18px!important}.mb h2{font-size:1.6rem}}
+.some{-webkit-mask:linear-gradient(#000 calc(100% - var(--th) - 80px),rgba(0,0,0,var(--tx)) calc(100% - var(--th)));mask:linear-gradient(#000 calc(100% - var(--th) - 80px),rgba(0,0,0,var(--tx)) calc(100% - var(--th)))}
+.entrada{top:50%;--ty:-50%}
+.ao-lado{right:clamp(20px,6vw,104px);top:54%;width:min(24vw,300px)}
+.rola{left:clamp(20px,6vw,104px);bottom:max(28px,env(safe-area-inset-bottom));font-size:15px}
+.bl{width:24vw}.bl.largo{width:29vw}.bl.curto{width:16vw;right:3.4vw}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  h1{font-size:clamp(2.9rem,14.5vw,6.4rem)}
+  h2{font-size:clamp(2.4rem,11.6vw,5rem);margin-bottom:.6rem}
+  .entrada{top:max(96px,calc(env(safe-area-inset-top) + 84px));--ty:0px}
+  .ao-lado{top:auto;bottom:74px;left:20px;right:20px;width:auto}
+  .bl,.bl.largo,.bl.curto{top:auto;bottom:0;left:0;right:0;width:auto;--ty:0px;padding:52px 20px max(26px,env(safe-area-inset-bottom));background:none}
+  .rola{left:20px;bottom:26px}
+    .q{display:none}.curto h2{font-size:clamp(2.4rem,11.6vw,5rem)}
+  .funda{left:18px;font-size:min(21vw,9rem)}
+  .mb{top:max(104px,calc(env(safe-area-inset-top) + 92px))}.mb h2{font-size:clamp(2.6rem,12.5vw,5rem)}
+  .loja ul{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16vw;scrollbar-width:none}
+  .saco{flex:0 0 68vw;scroll-snap-align:center}.saco .pe{height:min(42vh,78vw)}.saco b{font-size:1.6rem}
+}
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  h1{font-size:9.4vw}h2,.curto h2{font-size:7.4vw}
+  .ao-lado,.rola{left:6vw}.bl,.bl.largo{padding-left:6vw;padding-right:6vw}
+  .loja ul{padding:0 8vw}.saco{flex-basis:42vw}.saco .pe{height:min(36vh,48vw)}
+}
+</style>
+</head>
+<body>
+<header class="topo"><a class="marca" href="#cafe">Vagar</a><a class="cta" href="#escolher">Escolher café</a></header>
+<main class="motor" id="cafe">
+  <div class="palco">
+    <img class="parede" src="img/parede.webp" alt="" fetchpriority="high"><canvas id="sombras" aria-hidden="true"></canvas><div class="mesa"><img src="img/mesa.webp" alt=""></div>
+    <canvas id="graos" aria-hidden="true"></canvas><div class="tampo"><div><img src="img/tampo.webp" alt=""></div></div>
+    <div class="funda" id="fa" aria-hidden="true">Mergulha</div>
+    <canvas id="cenas" aria-hidden="true"></canvas>
+    <div id="corte" aria-hidden="true"><div class="funda clara" id="fb">Mergulha</div></div>
+  </div>
+  <section data-cena="grao" data-gira="100" data-parede data-parada="1" data-ritmo="0:0,.42:.5,.84:1,1:1" data-largura=".58" data-largura-telemovel="1.32" style="height:310vh"><div class="txt">
+    <h1 class="entrada esq" data-de="-1" data-ate=".10">Tudo<br>começa<br>num grão</h1>
+    <p class="ao-lado" data-de="-1" data-ate=".10">Dentro de cada grão torrado há uma chávena à espera.</p>
+    <p class="rola" data-de="-1" data-ate=".02">Rola para abrir o grão</p>
+    <div class="bl dir meio" data-de=".50" data-ate=".90"><h2>Abre, e o aroma sai</h2><p>Moído na hora, para nada se perder pelo caminho.</p></div>
+  </div></section>
+  <section data-cena="copo" data-parede data-antes=".25" data-encaixe="alto" data-esbate=".09" data-parada=".9" style="height:300vh"><div class="txt">
+    <div class="bl largo esq meio" data-de=".16" data-ate=".78"><h2>O grão vira café</h2><p>A água quente fica com o sabor todo.</p></div>
+  </div></section>
+  <section data-cena="filtro" data-parede data-costura data-ritmo="0:0,.11:.09,.30:.41,.72:.70,1:1" data-encaixe="alto" data-antes=".3" data-inicio="0" data-parada=".4" style="height:330vh"><div class="txt">
+    <div class="bl dir meio baixo" data-de=".14" data-ate=".60" data-tm=".55,.74"><h2>Gota a gota</h2><p>Pinga devagar pelo filtro de barro e fica limpo e doce.</p></div>
+  </div></section>
+  <section data-cena="espiral" data-costura data-parede data-ritmo="0:.05,.28:.60,1:1" data-fica data-encaixe="alto" data-antes=".95" data-parada="1" style="height:290vh"><div class="txt">
+    <div class="bl largo dir meio" data-de=".24" data-ate=".60"><h2>Café e&nbsp;leite, numa só&nbsp;volta</h2><p>O espresso cai direito. O leite dança à volta dele.</p></div>
+  </div></section>
+  <section data-cena="latte" data-ritmo="0:0,.86:1,1:1" data-encaixe="topo" data-antes="0" data-parada="1" style="height:330vh"><div class="txt">
+    <div class="bl dir meio curto" data-de=".16" data-ate=".90"><h2>Agora,<br class="q"> sem<br class="q"> pressa</h2><p>O leite assenta, a folha desenha-se e a chávena é tua.</p></div>
+  </div></section>
+  <section data-cena="mar" data-ritmo="0:0,.21:0,.32:.102,.54:.51,.64:.60,.85:.90,1:1" data-encaixe="fundo" data-antes=".9" data-parada="1" style="height:430vh"><div class="txt">
+    <div class="mb" data-de=".76" data-ate="2"><h2>Do grão à chávena</h2></div>
+  </div></section>
+</main>
+<section class="loja" id="escolher"><img loading="lazy" src="img/balcao.webp" alt="">
+  <h2>Qual é o teu café?</h2>
+  <ul>
+    <li class="saco"><div class="pe"><img loading="lazy" src="img/saco-barro.webp" alt="Saco de café cor de barro"><b class="r-barro" aria-hidden="true">Vagar</b></div><h3>Barro</h3><p>Cacau e avelã</p><button aria-pressed="false" aria-label="Escolher Barro">Escolher</button></li>
+    <li class="saco"><div class="pe"><img loading="lazy" src="img/saco-creme.webp" alt="Saco de café creme"><b class="r-creme" aria-hidden="true">Vagar</b></div><h3>Manhã</h3><p>Mel e flor de laranjeira</p><button aria-pressed="false" aria-label="Escolher Manhã">Escolher</button></li>
+    <li class="saco"><div class="pe"><img loading="lazy" src="img/saco-cafe.webp" alt="Saco de café castanho-escuro"><b class="r-cafe" aria-hidden="true">Vagar</b></div><h3>Noite</h3><p>Chocolate preto e fumo</p><button aria-pressed="false" aria-label="Escolher Noite">Escolher</button></li>
+    <li class="saco"><div class="pe"><img loading="lazy" src="img/saco-leite.webp" alt="Saco de café cor de caramelo"><b class="r-leite" aria-hidden="true">Vagar</b></div><h3>Tarde</h3><p>Caramelo e bolacha</p><button aria-pressed="false" aria-label="Escolher Tarde">Escolher</button></li>
+  </ul>
+</section>
+<script type="module">
+import Lenis from './lenis.js';
+import { criarMotor } from './motor.js';
+import { criarGraos } from './graos.js';
+import { criarLatte } from './latte.js';
+import { criarMar } from './mar.js';
+import { CENAS } from './cenas/cenas.js';
+const $ = s => document.querySelector(s), lim = x => Math.min(1, Math.max(0, x)), sm = x => x * x * (3 - 2 * x);
+const raiz = $('#cafe'), latte = criarLatte(raiz), mar = criarMar(raiz), graos = criarGraos($('#graos'));
+// Cada texto entra e sai em pontos fixos da sua cena.
+const textos = new Map([...raiz.querySelectorAll('section')].map(s => [s, [...s.querySelectorAll('[data-de]')].map(el => ({ el, de: +el.dataset.de, ate: +el.dataset.ate, tm: el.dataset.tm?.split(',').map(Number) }))]));
+// No telemóvel o texto fica por baixo da cena: o líquido e os grãos desvanecem-se antes de lhe tocar.
+const telas = raiz.querySelectorAll('.palco>canvas'); let dono = null, antes = 0;
+function limpar(el, o) {
+  if (o < .01 && dono !== el) return;
+  if (dono !== el) { dono = el; raiz.style.setProperty('--th', el.offsetHeight - 44 + 'px') }
+  if (o < .01) dono = null; if (Math.abs(o - antes) < .004 && dono) return; antes = o;
+  for (const t of telas) t.classList.toggle('some', !!dono); raiz.style.setProperty('--tx', (1 - o).toFixed(3));
+}
+function texto(secao, p) {
+  const pe = innerWidth <= 820 || innerWidth <= innerHeight;
+  for (let { el, de, ate, tm } of textos.get(secao)) {
+    if (pe && tm) [de, ate] = tm;
+    const a = sm(lim((p - de) / .09)), z = sm(lim((p - ate) / .09)), o = a * (1 - z);
+    el.style.opacity = o; el.style.visibility = o < .01 ? 'hidden' : 'visible';
+    el.style.transform = `translateY(calc(var(--ty,0px) + ${((1 - a) * 46 - z * 46).toFixed(1)}px))`;
+    if (el.matches('.bl:not(.curto)')) limpar(el, pe ? o : 0);
+  }
+}
+for (const s of textos.keys()) texto(s, 0);
+// A parede desliza menos do que as cenas e a mesa chega com o jarro: dá profundidade sem distrair.
+const parede = $('.parede'), mesa = $('.mesa'), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function lugar(c, H) {
+  const f = c.find(q => q.nome === 'filtro');
+  if (!calmo) parede.style.transform = `translate3d(0,${(-4 * scrollY / (document.documentElement.scrollHeight - innerHeight)).toFixed(3)}%,0)`;
+  mesa.style.visibility = f.naVista ? 'visible' : 'hidden'; if (f.naVista) mesa.style.transform = `translate3d(0,${f.dy}px,0)`;
+}
+// Rolar suave com o rato (Lenis, licença MIT). No telemóvel fica o rolar natural do aparelho.
+const lenis = calmo || matchMedia('(pointer:coarse)').matches ? null : new Lenis({ lerp: .11, wheelMultiplier: .9, autoRaf: true });
+const motor = window.motor = criarMotor(raiz, { cenas: CENAS, base: 'cenas/', suavizar: lenis ? 1 : 60, aoMudar: ({ secao, p }) => texto(secao, p), aoDesenhar: (c, H) => { lugar(c, H); graos.situar(c); latte.situar(c, H); mar.situar(c, H) } });
+const ir = (y, d) => lenis ? lenis.scrollTo(y, { duration: d }) : scrollTo({ top: y, behavior: calmo ? 'auto' : 'smooth' });
+$('.marca').onclick = e => { e.preventDefault(); ir(0, 1.6) };
+$('.cta').onclick = e => { e.preventDefault(); ir(document.documentElement.scrollHeight, 2.4) };
+// Loja: os sacos pousam na mesa quando chegam ao ecrã; escolher um muda o botão de cima.
+const loja = $('.loja'), lista = loja.querySelector('ul');
+if (!calmo) { lista.classList.add('anima'); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { lista.classList.add('la'); o.disconnect() } }, { threshold: .35 }).observe(lista) }
+for (const i of lista.querySelectorAll('img')) { const ok = () => i.parentElement.classList.add('ok'); i.complete && i.naturalWidth ? ok() : i.addEventListener('load', ok) }
+lista.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; let nome = '';
+  for (const x of lista.querySelectorAll('button')) { const v = x === b && x.getAttribute('aria-pressed') !== 'true'; x.setAttribute('aria-pressed', v); x.textContent = v ? 'Escolhido' : 'Escolher'; if (v) nome = x.parentElement.querySelector('h3').textContent }
+  $('.cta').textContent = nome ? `${nome}, escolhido` : 'Escolher café';
+});
+</script>
+</body>
+</html>

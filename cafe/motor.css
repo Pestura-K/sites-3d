@@ -1,0 +1,11 @@
+/* O palco fica preso ao ecrã enquanto as secções passam por cima. */
+.motor{position:relative}
+.motor>.palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;pointer-events:none}
+.motor>.palco canvas{position:absolute;inset:0;width:100%;height:100%}
+.motor>section{position:relative;min-height:200vh}
+/* Primeira imagem, visível antes do JavaScript. A classe "alto" acompanha data-encaixe="alto". */
+.motor .cartaz{position:absolute;left:0;top:5%;width:100%;height:90%;object-fit:contain}
+.motor .cartaz.alto{left:50%;top:0;width:auto;max-width:none;height:100%;transform:translateX(-50%)}
+.motor.pronto .cartaz{visibility:hidden}
+/* As secções começam por cima do palco; no fim, o palco sobe com a página. */
+.motor>.palco+section{margin-top:-100vh;margin-top:-100lvh}

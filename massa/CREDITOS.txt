@@ -1,0 +1,3 @@
+Massa, garfo e molhos: modelados e fotografados em 3D com Blender (bpy), por codigo proprio em ferramenta/3d. As imagens sao nossas.
+Letras: Shrikhand e Figtree (SIL Open Font License 1.1).
+Marca, pratos e precos inventados para demonstracao.

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Borralho, casacos de penas</title>
+<meta name="claude:search" content="Loja de um só produto de casacos de penas, a marca de exemplo Borralho. Um casaco puffer fotorrealista flutua ao centro e, ao escolher Brasa, Cal, Carvão ou Amora, a página inteira muda de cor com ele. Ao rolar, o casaco vai-se tingindo de cada cor, depois o fecho abre-se e mostra as penas por dentro; seguem-se fotografias, medidas e perguntas. Dá para escolher o tamanho e juntar a um saco de demonstração.">
+<meta name="description" content="O casaco Borralho em quatro cores. Escolhe uma e a loja inteira muda com ela.">
+<link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/casaco.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-cor="brasa">
+<div class="sala" aria-hidden="true"><i data-cor="brasa" class="on"></i><i data-cor="cal"></i><i data-cor="carvao"></i><i data-cor="amora"></i></div>
+<main>
+<section class="palco" id="palco" aria-label="O casaco por fora e por dentro">
+<div class="hero">
+  <div class="palavra" id="palavra" aria-hidden="true"></div>
+  <canvas id="cena" aria-hidden="true"></canvas>
+  <header>
+    <a class="marca" href="#" aria-label="Borralho, início">Borralho</a>
+    <p class="nota"><span>Marca e preço de </span>exemplo</p>
+    <button class="saco" type="button" id="saco" aria-live="polite">Saco <b>0</b></button>
+  </header>
+  <section class="ficha" id="comprar" aria-label="Comprar">
+    <div class="topo"><h1>Casaco Borralho<br><span id="nome">em Brasa</span></h1><p class="preco">189 €</p></div>
+    <p id="texto"></p>
+    <fieldset class="tam"><legend class="vh">Tamanho</legend></fieldset>
+    <button class="juntar" type="button" id="juntar">Juntar ao saco</button>
+  </section>
+  <fieldset class="cores" id="cores"><legend class="vh">Cor</legend></fieldset>
+  <button class="seguinte" type="button" id="seguinte"><span id="prox">Cal</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  <img class="cursor" id="cursor" alt="" width="260" height="520">
+  <div class="dentro" id="dentro">
+    <h2>Penas brancas. Mais nada.</h2>
+    <dl><div><dt>Enchimento</dt><dd>220 g de penas</dd></div><div><dt>Peso, tamanho M</dt><dd>780 g</dd></div><div><dt>Conforto</dt><dd>até −12 °C</dd></div></dl>
+  </div>
+</div>
+</section>
+
+<section class="serra" id="serra">
+  <div class="foto" data-foto="vestida" role="img" aria-label="Uma pessoa numa crista de granito, ao amanhecer, com o casaco fechado até ao queixo"></div>
+  <div class="legenda"><h2>Fecha até ao queixo. O vento que espere.</h2></div>
+</section>
+
+<section class="manga" aria-label="O punho">
+  <div class="foto solta" data-foto="punho" role="img" aria-label="Manga acolchoada com punho elástico"></div>
+  <div class="dizer"><h2>O punho agarra.</h2><p>Elástico franzido em toda a volta. O ar quente fica na manga e a luva entra por cima.</p></div>
+</section>
+<section class="gola" aria-label="A gola">
+  <div class="foto solta" data-foto="gola" role="img" aria-label="Gola alta aberta, com forro escuro"></div>
+  <div class="dizer"><h2>A gola fica de pé.</h2><p>Aberta, dobra sem cair. Fechada, sobe até ao queixo e o forro escuro fica por dentro.</p></div>
+</section>
+
+<section class="medidas" id="medidas" aria-label="Medidas">
+  <div class="desenho" id="desenho"><div class="foto solta" data-foto="costas" role="img" aria-label="Costas do casaco"></div>
+    <span class="cota larg"><b id="mL"></b></span><span class="cota comp"><b id="mC"></b></span></div>
+  <div class="texto"><h2>Largo por fora, certo por dentro.</h2>
+    <label class="altura" for="alt">A tua altura <output id="altv">172 cm</output></label><input type="range" id="alt" min="150" max="200" value="172">
+    <p id="conselho" aria-live="polite"></p>
+    <fieldset class="tam"><legend class="vh">Tamanho</legend></fieldset>
+    <table><tbody><tr><th>Largura do peito</th><td id="tL"></td></tr><tr><th>Comprimento das costas</th><td id="tC"></td></tr><tr><th>Manga</th><td id="tM"></td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="quatro" id="quatro" aria-label="As quatro cores"></section>
+
+<section class="perguntas" aria-label="Perguntas">
+  <h2>Antes de comprares</h2>
+  <div>
+    <details open><summary>Posso lavar em casa?</summary><p>Sim. Programa delicado a 30 °C, pouco detergente. Seca na máquina, em baixo, com duas bolas de ténis para soltar as penas.</p></details>
+    <details><summary>Aguenta chuva?</summary><p>Aguenta chuviscos. Com chuva a sério, veste um impermeável por cima: penas molhadas não aquecem.</p></details>
+    <details><summary>E se não servir?</summary><p>Tens 30 dias para trocar de tamanho ou de cor, desde que o casaco não tenha sido usado na rua.</p></details>
+  </div>
+</section>
+</main>
+<footer><p class="gigante" aria-hidden="true">Borralho</p><p>Borralho é uma marca de exemplo. O preço, as medidas e os dados do casaco também.</p></footer>
+
+<div class="barra" id="barra"><fieldset class="pontos" id="pontos"><legend class="vh">Cor</legend></fieldset><span class="escolha" id="escolha"></span><button type="button" class="juntar" id="juntar2">Juntar ao saco</button><button type="button" class="ver" id="ver" aria-label="Ver o saco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></button></div>
+
+<dialog id="gaveta" aria-label="Saco"><div class="cx"><button type="button" class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2>O teu saco</h2><ul id="linhas"></ul><p class="total"><span>Total</span><b id="total"></b></p><button type="button" class="juntar" id="pedir">Fazer o pedido</button><p id="aviso" role="status"></p></div></dialog>
+<script src="lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>

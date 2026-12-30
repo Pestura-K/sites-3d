@@ -1,0 +1,58 @@
+/* Base comum dos cinco sites: medida, letra, grelha, tempo. As cores e as letras de título são de cada site.
+   Tudo aparece sem JavaScript. Só movimento.js esconde alguma coisa, e só quando já a pode mostrar. */
+:root{
+  /* espaço: base 4, cresce cerca de 1,5 de cada vez */
+  --e-1:4px;--e-2:8px;--e-3:12px;--e-4:16px;--e-5:24px;--e-6:32px;--e-7:48px;
+  --e-8:clamp(56px,5vw,80px);--e-9:clamp(80px,8vw,128px);--e-10:clamp(112px,13vw,208px);
+  --margem:clamp(20px,4vw,72px);--calha:clamp(12px,1.6vw,28px);
+  /* letra */
+  --t-nota:.875rem;--t-corpo:clamp(1rem,.96rem + .2vw,1.1875rem);--t-guia:clamp(1.1875rem,1.05rem + .6vw,1.625rem);
+  --t-3:clamp(1.5rem,1.2rem + 1.2vw,2.375rem);--t-2:clamp(2.25rem,min(5vw,9.5svh),5.25rem);--t-1:clamp(2.75rem,min(8vw,15svh),8.75rem);
+  --t-mural:min(23vw,56svh);
+  /* cantos */
+  --c-1:10px;--c-2:20px;--c-3:32px;--c-cheio:999px;
+  /* tempo: quanto maior a peça, mais devagar */
+  --d-toque:.16s;--d-resposta:.32s;--d-entrada:.8s;--d-cena:1.2s;
+  /* curvas */
+  --m-sai:cubic-bezier(.16,1,.3,1);      /* entra depressa e pousa: tudo o que aparece */
+  --m-vai:cubic-bezier(.65,0,.35,1);     /* parte e chega devagar: trocas de cor, de variante, de página */
+  --m-foge:cubic-bezier(.5,0,.75,0);     /* o que sai de cena */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-size:var(--t-corpo);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+img,canvas,svg{display:block;max-width:100%}
+.ds-1,.ds-2,.ds-mural{line-height:.96;letter-spacing:-.02em}
+.ds-1{font-size:var(--t-1)}.ds-2{font-size:var(--t-2)}.ds-3{font-size:var(--t-3);line-height:1.1;letter-spacing:-.01em}
+.ds-mural{font-size:var(--t-mural);line-height:.8;white-space:nowrap}
+.ds-guia{font-size:var(--t-guia);line-height:1.35;max-width:32ch}
+.ds-corpo{max-width:58ch}
+.ds-grelha{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--calha);padding-inline:var(--margem)}
+@media(max-width:760px){.ds-grelha{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Botões: 48 px de altura, uma ação cheia por ecrã */
+.ds-botao{display:inline-flex;align-items:center;justify-content:center;gap:var(--e-2);min-height:48px;padding:0 var(--e-5);border:0;border-radius:var(--c-cheio);background:var(--botao,currentColor);color:var(--botao-letra,#fff);font:inherit;font-size:1rem;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:transform var(--d-resposta) var(--m-sai),background var(--d-resposta)}
+.ds-botao:active{transform:scale(.97);transition-duration:var(--d-toque)}
+@media(hover:hover){.ds-botao:hover{transform:translateY(-2px)}}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Cena presa. O palco usa a altura maior do telemóvel, para a barra do navegador nunca destapar um vazio;
+   a área usa a menor, para nenhum texto ficar tapado. */
+.ds-cena{position:relative;height:calc((var(--ecras,3) + 1)*100vh);height:calc((var(--ecras,3) + 1)*100lvh)}
+.ds-palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.ds-area{position:absolute;inset:0 0 auto;height:100vh;height:100svh}
+/* Cortina: a cena seguinte abre por cima da anterior, que continua presa. Nunca há um ecrã vazio entre as duas. */
+.ds-segura{height:calc((var(--ecras,3) + 2)*100vh);height:calc((var(--ecras,3) + 2)*100lvh)}
+.ds-cortina{margin-top:-200vh;margin-top:-200lvh;z-index:var(--camada,1);pointer-events:none}
+.ds-cortina>.ds-palco{pointer-events:auto}
+/* Galeria lateral: presa no computador; no telemóvel é um deslizar normal com o dedo */
+.ds-fila{display:flex;height:100%;width:max-content;will-change:transform}
+.ds-fila>*{flex:none}
+@media(pointer:coarse),(max-width:760px){
+  .ds-lateral{height:auto!important}.ds-lateral>.ds-palco{position:relative;height:auto;overflow:visible}
+  .ds-lateral .ds-fila{width:auto;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important}
+  .ds-lateral .ds-fila::-webkit-scrollbar{display:none}.ds-lateral .ds-fila>*{scroll-snap-align:center}
+}
+/* Lenis */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
